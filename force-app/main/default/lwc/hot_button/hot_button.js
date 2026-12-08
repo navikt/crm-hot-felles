@@ -54,7 +54,7 @@ export default class Hot_button extends LightningElement {
 
     handleClick(event) {
         const eventToSend = new CustomEvent('buttonclick', {
-            detail: event.target.value,
+            detail: event.currentTarget.value,
             bubbles: true,
             composed: true
         });
