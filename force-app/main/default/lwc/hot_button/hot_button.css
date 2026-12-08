@@ -30,13 +30,22 @@
 }
 
 .navds-button--tertiary {
-    border-color: transparent;
+    justify-content: center;
+    border: none;
     background-color: transparent;
+    color: #005bb6;
+    font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5rem;
 }
 
-.navds-button--tertiary:hover,
-.navds-button--tertiary:focus {
-    border-color: #0067c5;
+.navds-button--tertiary:hover:not(:disabled) {
+    background-color: #0065f42b;
+}
+
+.navds-button--tertiary:active:not(:disabled) {
+    background-color: #0064f145;
 }
 
 .navds-button--primary,
@@ -182,7 +191,7 @@ button {
 .navds-button--tertiary:disabled:focus {
     background-color: transparent;
     border-color: transparent;
-    color: #0067c5;
+    color: #005bb6;
     box-shadow: none;
     cursor: not-allowed;
 }
@@ -202,16 +211,43 @@ button {
     box-shadow: 0 0 0 3px #00347d !important;
 }
 
+.navds-button--tertiary:focus {
+    box-shadow: none !important;
+}
+
+.navds-button--tertiary:focus-visible:not(:disabled) {
+    outline: 3px solid #202733;
+    outline-offset: 3px;
+}
+
+.navds-button--tertiary:disabled:disabled {
+    opacity: 0.45;
+}
+
 .navds-button--primary:focus,
 .navds-button--danger:focus {
     border-color: white;
 }
 
 .navds-button--loading {
+    position: relative;
     justify-content: center;
 }
 
+.navds-button--loading > .navds-loader {
+    position: absolute;
+}
+
+.navds-button--loading > .navds-button__label {
+    visibility: hidden;
+}
+
 .navds-button--loading:disabled {
+    opacity: 1;
+    cursor: wait;
+}
+
+.navds-button--tertiary.navds-button--loading:disabled {
     opacity: 1;
     cursor: wait;
 }
@@ -221,85 +257,75 @@ button {
     display: inline-block;
     position: relative;
     animation: loader-rotate 1.8s linear infinite;
-    stroke-width: 6;
-    --ac-loader-background-stroke-width: 5.9;
+    stroke-width: 5.9;
 }
 
 .navds-loader__foreground {
     animation: loader-dasharray 1.8s ease-in-out infinite;
     stroke-dasharray: 80px, 200px;
     stroke-dashoffset: 0;
-    stroke: var(--ac-loader-stroke, var(--a-border-default, #1f5ea9));
-    stroke-width: var(--ac-loader-background-stroke-width);
+    stroke: #1f5ea9;
 }
 
 .navds-loader__background {
-    stroke: var(--ac-loader-stroke-bg, var(--a-surface-active, #b7c3d0));
-    stroke-width: var(--ac-loader-background-stroke-width);
+    stroke: #b7c3d0;
 }
 
 /* Sizes */
 .navds-loader--3xlarge {
     width: 5.5rem;
-    stroke-width: 5;
-    --ac-loader-background-stroke-width: 4.8;
+    stroke-width: 4.8;
 }
 
 .navds-loader--2xlarge {
     width: 4rem;
-    stroke-width: 6;
-    --ac-loader-background-stroke-width: 5.8;
+    stroke-width: 5.8;
 }
 
 .navds-loader--xlarge {
     width: 2.5rem;
-    stroke-width: 6;
-    --ac-loader-background-stroke-width: 5.8;
+    stroke-width: 5.8;
 }
 
 .navds-loader--large {
     width: 2rem;
-    stroke-width: 7;
-    --ac-loader-background-stroke-width: 6.8;
+    stroke-width: 6.8;
 }
 
 .navds-loader--medium {
     width: 1.5rem;
-    stroke-width: 7;
-    --ac-loader-background-stroke-width: 6.8;
+    stroke-width: 6.8;
 }
 
 .navds-loader--small {
     width: 1.25rem;
-    stroke-width: 8;
-    --ac-loader-background-stroke-width: 7.8;
+    stroke-width: 7.8;
 }
 
 .navds-loader--xsmall {
     width: 1rem;
-    stroke-width: 8;
-    --ac-loader-background-stroke-width: 7.8;
+    stroke-width: 7.8;
 }
 
 /* Variant styles */
 .navds-loader--neutral .navds-loader__foreground {
-    stroke: var(--ac-loader-neutral-stroke, var(--a-border-default));
+    stroke: #1f5ea9;
 }
 
 .navds-loader--interaction .navds-loader__foreground {
-    stroke: var(--ac-loader-interaction-stroke, var(--a-border-action));
+    stroke: #0067c5;
 }
 
 .navds-loader--inverted .navds-loader__foreground {
-    stroke: var(--ac-loader-inverted-stroke, var(--a-border-on-inverted, #ffffff));
+    stroke: #ffffff;
 }
 
 .navds-loader--inverted .navds-loader__background {
-    stroke: var(--ac-loader-inverted-stroke-bg, var(--a-border-on-inverted-subtle, rgba(255, 255, 255, 0.35)));
+    stroke: rgba(255, 255, 255, 0.35);
 }
 
 .navds-loader--transparent .navds-loader__background {
-    stroke: var(--a-surface-transparent, transparent);
+    stroke: transparent;
 }
 
 .navds-button--medium {
@@ -315,6 +341,41 @@ button {
 .navds-button--xsmall {
     min-height: 32px;
     padding: calc(0.375rem - 2px) 0.5rem;
+}
+
+.navds-button--tertiary.navds-button--medium {
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+}
+
+.navds-button--tertiary.navds-button--small {
+    min-height: 2rem;
+    min-width: 2rem;
+    padding: 0.25rem 0.75rem;
+}
+
+.navds-button--tertiary.navds-button--xsmall {
+    min-height: 1.5rem;
+    padding: 0.125rem 0.5rem;
+}
+
+.navds-button--tertiary.navds-button--small,
+.navds-button--tertiary.navds-button--xsmall {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.002em;
+}
+
+.navds-button--tertiary .navds-loader {
+    width: 1.5rem;
+}
+
+.navds-button--tertiary.navds-button--xsmall .navds-loader {
+    width: 1.25rem;
+}
+
+.navds-button--tertiary .navds-loader__foreground {
+    stroke: currentColor;
 }
 
 @keyframes loader-rotate {
