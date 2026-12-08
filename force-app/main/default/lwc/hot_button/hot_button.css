@@ -33,19 +33,19 @@
     justify-content: center;
     border: none;
     background-color: transparent;
-    color: var(--ax-text-subtle, #005bb6);
-    font-family: var(--ax-font-family, 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif);
-    font-size: var(--ax-font-size-large, 1.125rem);
-    font-weight: var(--ax-font-weight-bold, 600);
-    line-height: var(--ax-font-line-height-large, 1.5rem);
+    color: #005bb6;
+    font-family: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5rem;
 }
 
 .navds-button--tertiary:hover:not(:disabled) {
-    background-color: var(--ax-bg-moderate-hoverA, #0065f42b);
+    background-color: #0065f42b;
 }
 
 .navds-button--tertiary:active:not(:disabled) {
-    background-color: var(--ax-bg-moderate-pressedA, #0064f145);
+    background-color: #0064f145;
 }
 
 .navds-button--primary,
@@ -191,7 +191,7 @@ button {
 .navds-button--tertiary:disabled:focus {
     background-color: transparent;
     border-color: transparent;
-    color: var(--ax-text-subtle, #005bb6);
+    color: #005bb6;
     box-shadow: none;
     cursor: not-allowed;
 }
@@ -216,12 +216,12 @@ button {
 }
 
 .navds-button--tertiary:focus-visible:not(:disabled) {
-    outline: 3px solid var(--ax-border-focus, #202733);
+    outline: 3px solid #202733;
     outline-offset: 3px;
 }
 
 .navds-button--tertiary:disabled:disabled {
-    opacity: var(--ax-opacity-disabled, 0.45);
+    opacity: 0.45;
 }
 
 .navds-button--primary:focus,
@@ -257,85 +257,75 @@ button {
     display: inline-block;
     position: relative;
     animation: loader-rotate 1.8s linear infinite;
-    stroke-width: 6;
-    --ac-loader-background-stroke-width: 5.9;
+    stroke-width: 5.9;
 }
 
 .navds-loader__foreground {
     animation: loader-dasharray 1.8s ease-in-out infinite;
     stroke-dasharray: 80px, 200px;
     stroke-dashoffset: 0;
-    stroke: var(--ac-loader-stroke, var(--a-border-default, #1f5ea9));
-    stroke-width: var(--ac-loader-background-stroke-width);
+    stroke: #1f5ea9;
 }
 
 .navds-loader__background {
-    stroke: var(--ac-loader-stroke-bg, var(--a-surface-active, #b7c3d0));
-    stroke-width: var(--ac-loader-background-stroke-width);
+    stroke: #b7c3d0;
 }
 
 /* Sizes */
 .navds-loader--3xlarge {
     width: 5.5rem;
-    stroke-width: 5;
-    --ac-loader-background-stroke-width: 4.8;
+    stroke-width: 4.8;
 }
 
 .navds-loader--2xlarge {
     width: 4rem;
-    stroke-width: 6;
-    --ac-loader-background-stroke-width: 5.8;
+    stroke-width: 5.8;
 }
 
 .navds-loader--xlarge {
     width: 2.5rem;
-    stroke-width: 6;
-    --ac-loader-background-stroke-width: 5.8;
+    stroke-width: 5.8;
 }
 
 .navds-loader--large {
     width: 2rem;
-    stroke-width: 7;
-    --ac-loader-background-stroke-width: 6.8;
+    stroke-width: 6.8;
 }
 
 .navds-loader--medium {
     width: 1.5rem;
-    stroke-width: 7;
-    --ac-loader-background-stroke-width: 6.8;
+    stroke-width: 6.8;
 }
 
 .navds-loader--small {
     width: 1.25rem;
-    stroke-width: 8;
-    --ac-loader-background-stroke-width: 7.8;
+    stroke-width: 7.8;
 }
 
 .navds-loader--xsmall {
     width: 1rem;
-    stroke-width: 8;
-    --ac-loader-background-stroke-width: 7.8;
+    stroke-width: 7.8;
 }
 
 /* Variant styles */
 .navds-loader--neutral .navds-loader__foreground {
-    stroke: var(--ac-loader-neutral-stroke, var(--a-border-default));
+    stroke: #1f5ea9;
 }
 
 .navds-loader--interaction .navds-loader__foreground {
-    stroke: var(--ac-loader-interaction-stroke, var(--a-border-action));
+    stroke: #0067c5;
 }
 
 .navds-loader--inverted .navds-loader__foreground {
-    stroke: var(--ac-loader-inverted-stroke, var(--a-border-on-inverted, #ffffff));
+    stroke: #ffffff;
 }
 
 .navds-loader--inverted .navds-loader__background {
-    stroke: var(--ac-loader-inverted-stroke-bg, var(--a-border-on-inverted-subtle, rgba(255, 255, 255, 0.35)));
+    stroke: rgba(255, 255, 255, 0.35);
 }
 
 .navds-loader--transparent .navds-loader__background {
-    stroke: var(--a-surface-transparent, transparent);
+    stroke: transparent;
 }
 
 .navds-button--medium {
@@ -355,24 +345,24 @@ button {
 
 .navds-button--tertiary.navds-button--medium {
     min-height: 3rem;
-    padding: var(--ax-space-12, 0.75rem) var(--ax-space-20, 1.25rem);
+    padding: 0.75rem 1.25rem;
 }
 
 .navds-button--tertiary.navds-button--small {
     min-height: 2rem;
     min-width: 2rem;
-    padding: var(--ax-space-4, 0.25rem) var(--ax-space-12, 0.75rem);
+    padding: 0.25rem 0.75rem;
 }
 
 .navds-button--tertiary.navds-button--xsmall {
     min-height: 1.5rem;
-    padding: var(--ax-space-2, 0.125rem) var(--ax-space-8, 0.5rem);
+    padding: 0.125rem 0.5rem;
 }
 
 .navds-button--tertiary.navds-button--small,
 .navds-button--tertiary.navds-button--xsmall {
-    font-size: var(--ax-font-size-medium, 1rem);
-    line-height: var(--ax-font-line-height-medium, 1.25rem);
+    font-size: 1rem;
+    line-height: 1.25rem;
     letter-spacing: 0.002em;
 }
 
